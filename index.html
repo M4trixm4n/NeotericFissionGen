@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuclearcraft Neoteric - Fission Reactor Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Nuclearcraft Neoteric - Fission Reactor Generator</h1>
+
+  <form id="config-form">
+    <h2>Step 1: Interior Dimensions</h2>
+    <p>
+      Width:
+      <input id="width" type="number" min="1" max="14" value="5">
+      Height:
+      <input id="height" type="number" min="1" max="14" value="5">
+      Depth:
+      <input id="depth" type="number" min="1" max="14" value="5">
+    </p>
+
+    <h2>Step 2: Fuel Used </h2>
+    <p>
+      Forge Energy (FE/t):
+      <input id="energy" type="number" min="1" value="1">
+    </p>
+    <p>
+      Base heat generation (H/t):
+      <input id="heat" type="number" step="0.1" min="1" value="1">
+    </p>
+    <p>
+      Base Depletion Time (seconds):
+      <input id="depletion" type="number" min="1" value="1">
+    </p>
+    <p>
+      Irradiation Rate (seconds):
+      <input id="irradiation" type="number" step="1" min="1" value="1">
+    </p>
+
+    <h2>Step 3: Constraints</h2>
+    <p>
+      <label><input id="symmetry-x" type="checkbox"> Symmetry X</label>
+      <label><input id="symmetry-y" type="checkbox"> Symmetry Y</label>
+      <label><input id="symmetry-z" type="checkbox"> Symmetry Z</label>
+    </p>
+
+    <h2>Step 4: Goal</h2>
+    <p>
+      <label><input type="radio" name="goal" value="output" checked> Optimize output energy</label>
+      <label><input type="radio" name="goal" value="irradiation"> Optimize irradiation</label>
+      <label><input type="radio" name="goal" value="fuel"> Optimize fuel depletion</label>
+    </p>
+    <p>
+      Target irradiation lines (optional):
+      <input id="target-irradiation-lines" type="number" min="0" step="1" placeholder="auto">
+    </p>
+
+    <p>
+      <button id="run-button" type="button">Run</button>
+      <button id="pause-button" type="button">Pause</button>
+      <button id="reset-button" type="button">Reset</button>
+      <button id="export-button" type="button">Export JSON</button>
+      <button id="export-summary-button" type="button">Export Summary</button>
+      <button id="export-debug-button" type="button">Export Debug</button>
+    </p>
+  </form>
+
+  <h2>Results</h2>
+  <p>
+    Status: <strong id="status-value">Idle</strong><br>
+    Result: <strong id="score-value">-</strong><br>
+    Time: <strong id="time-value">-</strong>
+  </p>
+
+  <h3>Structure view</h3>
+  <div id="reactor-preview">
+    <p>Preview area. You can inject a grid, a canvas, or an HTML render here.</p>
+  </div>
+
+  <h3>Last 10 iterations</h3>
+  <div id="iteration-debug">
+    <p>No iteration yet.</p>
+  </div>
+
+  <h3>Block / component table</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Cooling</th>
+        <th>Active / Total</th>
+      </tr>
+    </thead>
+    <tbody id="components-table-body">
+      <tr>
+        <td>CORE</td>
+        <td>Example component</td>
+        <td>0</td>
+        <td>0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Run history</h3>
+  <div id="run-history">
+    <p>No completed run yet.</p>
+  </div>
+
+  <h3>Logs / Debug</h3>
+  <pre id="log-output">[init] Interface ready.</pre>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

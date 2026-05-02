@@ -1,0 +1,144 @@
+body {
+  background: #fff;
+  color: #111;
+  font-family: sans-serif;
+  line-height: 1.4;
+  margin: 24px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td,
+th {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: left;
+}
+
+pre,
+#reactor-preview,
+#iteration-debug {
+  border: 1px solid #ccc;
+  padding: 12px;
+}
+
+#iteration-debug {
+  overflow-x: auto;
+}
+
+.iteration-debug-table {
+  font-family: monospace;
+  font-size: 0.9rem;
+  min-width: 920px;
+}
+
+.reactor-progress,
+.reactor-summary,
+.reactor-layer {
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+  padding: 10px;
+}
+
+.reactor-progress strong,
+.reactor-summary strong {
+  display: inline-block;
+  margin-left: 8px;
+  min-width: 11ch;
+}
+
+.reactor-progress strong:first-child,
+.reactor-summary strong:first-child {
+  margin-left: 0;
+}
+
+.reactor-progress p,
+.reactor-summary p {
+  font-family: monospace;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+.reactor-progress {
+  min-height: 116px;
+}
+
+.metric-value {
+  display: inline-block;
+  min-width: 12ch;
+}
+
+.metric-value--wide {
+  min-width: 20ch;
+}
+
+.progress-bar {
+  background: #eee;
+  height: 10px;
+  margin-bottom: 8px;
+}
+
+.progress-bar span {
+  background: #555;
+  display: block;
+  height: 100%;
+}
+
+.reactor-layers {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reactor-layers--live {
+  max-height: none;
+  overflow: visible;
+}
+
+.reactor-layer {
+  box-sizing: border-box;
+  flex: 0 0 max-content;
+  max-width: 100%;
+  overflow: visible;
+  width: max-content;
+}
+
+.reactor-grid {
+  width: max-content;
+}
+
+.reactor-layer h4,
+.live-preview h4 {
+  margin: 0 0 8px;
+}
+
+.reactor-row {
+  font-family: monospace;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.reactor-symbol {
+  display: inline-block;
+  font-weight: 700;
+  min-width: 2ch;
+  text-align: center;
+}
+
+.reactor-symbol.is-inactive {
+  color: #999;
+  opacity: 0.45;
+}
+
+.reactor-symbol.is-active {
+  color: #111;
+}
